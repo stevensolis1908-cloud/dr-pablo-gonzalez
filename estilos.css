@@ -310,7 +310,7 @@ nav a:not(.btn):hover::after {
     gap: 60px;
     align-items: center;
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .hero h1 {
@@ -364,6 +364,7 @@ nav a:not(.btn):hover::after {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: top center;
     border-radius: 24px;
     background: var(--celeste-claro);
     box-shadow: var(--sombra-lg);
@@ -403,6 +404,7 @@ nav a:not(.btn):hover::after {
     height: 64px;
     opacity: 0.45;
     pointer-events: none;
+    z-index: 1;
 }
 
 .ecg path {
@@ -421,7 +423,7 @@ nav a:not(.btn):hover::after {
 .stats {
     margin-top: -54px;
     position: relative;
-    z-index: 2;
+    z-index: 3;
 }
 
 .stats-grid {
@@ -652,6 +654,7 @@ nav a:not(.btn):hover::after {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    border-radius: 8px;
 }
 
 .faq summary::-webkit-details-marker {
@@ -888,7 +891,8 @@ nav a:not(.btn):hover::after {
         margin-inline: auto;
     }
     .badge-flotante {
-        left: 0;
+        left: 8px;
+        bottom: 14px;
     }
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -960,7 +964,14 @@ nav a:not(.btn):hover::after {
         padding: 64px 0;
     }
     .hero {
-        padding: 40px 0 98px;
+        padding: 36px 0 112px;
+    }
+    .ecg {
+        bottom: 58px;
+        height: 52px;
+        opacity: 0.65;
+        transform: scaleX(1.55);
+        transform-origin: center;
     }
     .tarjetas {
         grid-template-columns: 1fr;

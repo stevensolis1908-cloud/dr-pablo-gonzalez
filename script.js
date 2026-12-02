@@ -61,8 +61,17 @@ const elementos = document.querySelectorAll(".reveal");
 elementos.forEach((el) => {
     if (!el.parentElement) return;
     const hermanos = [...el.parentElement.children].filter((h) => h.classList.contains("reveal"));
-    el.style.setProperty("--retraso", `${hermanos.indexOf(el) * 0.08}s`);
+    el.style.setProperty("--retraso", `${Math.min(hermanos.indexOf(el) * 0.08, 0.32)}s`);
 });
+
+function mostrarVisiblesEnViewport() {
+    const limite = window.innerHeight * 0.95;
+    elementos.forEach((el) => {
+        if (!el.classList.contains("visible") && el.getBoundingClientRect().top < limite) {
+            el.classList.add("visible");
+        }
+    });
+}
 
 if ("IntersectionObserver" in window && !reducirMovimiento) {
     const observador = new IntersectionObserver((entradas) => {
@@ -72,8 +81,11 @@ if ("IntersectionObserver" in window && !reducirMovimiento) {
                 observador.unobserve(entrada.target);
             }
         });
-    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+
     elementos.forEach((el) => observador.observe(el));
+    window.addEventListener("scroll", mostrarVisiblesEnViewport, { passive: true });
+    requestAnimationFrame(mostrarVisiblesEnViewport);
 } else {
     elementos.forEach((el) => el.classList.add("visible"));
 }
@@ -84,6 +96,9 @@ if ("IntersectionObserver" in window && !reducirMovimiento) {
 const formato = new Intl.NumberFormat("es-NI");
 
 function animarContador(el) {
+    if (el.dataset.animado === "1") return;
+    el.dataset.animado = "1";
+
     const meta = Number(el.dataset.contar);
     const sufijo = el.dataset.sufijo || "";
     if (reducirMovimiento) {
@@ -110,7 +125,8 @@ if ("IntersectionObserver" in window) {
                 obsContadores.unobserve(e.target);
             }
         });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.35 });
+
     contadores.forEach((c) => obsContadores.observe(c));
 } else {
     contadores.forEach(animarContador);

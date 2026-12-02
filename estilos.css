@@ -249,7 +249,8 @@ nav a:not(.btn)::after {
     transition: transform 0.25s ease;
 }
 
-nav a:not(.btn):hover::after {
+nav a:not(.btn):hover::after,
+nav a:not(.btn):focus-visible::after {
     transform: scaleX(1);
 }
 
@@ -926,6 +927,8 @@ nav a:not(.btn):hover::after {
         top: 100%;
         left: 0;
         width: 100%;
+        max-height: calc(100dvh - 74px);
+        overflow-y: auto;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -968,7 +971,6 @@ nav a:not(.btn):hover::after {
     .hero {
         padding: 36px 0 132px;
     }
-
     .ecg {
         bottom: 66px;
         height: 58px;
@@ -976,7 +978,6 @@ nav a:not(.btn):hover::after {
         transform: scaleX(2.4);
         transform-origin: center center;
     }
-}
     .tarjetas {
         grid-template-columns: 1fr;
     }

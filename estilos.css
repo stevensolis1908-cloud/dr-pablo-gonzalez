@@ -354,7 +354,7 @@ nav a:not(.btn).activa {
 
 .foto-marco {
     position: relative;
-    width: min(320px, 100%);
+    width: min(520px, 100%);
 }
 
 .foto-marco::before {
@@ -364,14 +364,17 @@ nav a:not(.btn).activa {
     border: 2px solid var(--celeste);
     border-radius: 26px;
     opacity: 0.32;
+    pointer-events: none;
 }
 
 .foto {
     position: relative;
+    display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: top center;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
     border-radius: 24px;
     background: var(--celeste-claro);
     box-shadow: var(--sombra-lg);

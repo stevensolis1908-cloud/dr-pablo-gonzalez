@@ -17,7 +17,8 @@ function alternarMenu(abrir) {
 }
 
 if (menuBtn && navMenu) {
-    menuBtn.addEventListener("click", () => {
+    menuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
         alternarMenu(!navMenu.classList.contains("activo"));
     });
 
@@ -52,6 +53,34 @@ const actualizarHeader = () => {
 };
 window.addEventListener("scroll", actualizarHeader, { passive: true });
 actualizarHeader();
+
+/* =========================
+   ENLACE ACTIVO POR SECCIÓN
+   ========================= */
+const enlacesNav = [...document.querySelectorAll("nav a[href^='#']:not(.btn)")];
+const seccionesNav = enlacesNav
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+function actualizarEnlaceActivo() {
+    if (!seccionesNav.length) return;
+    const referencia = window.scrollY + 140;
+    let actualId = "";
+
+    seccionesNav.forEach((sec) => {
+        if (sec.offsetTop <= referencia) {
+            actualId = sec.id;
+        }
+    });
+
+    enlacesNav.forEach((enlace) => {
+        const coincide = actualId && enlace.getAttribute("href") === `#${actualId}`;
+        enlace.classList.toggle("activa", Boolean(coincide));
+    });
+}
+
+window.addEventListener("scroll", actualizarEnlaceActivo, { passive: true });
+actualizarEnlaceActivo();
 
 /* =========================
    APARICIÓN SUAVE

@@ -250,8 +250,14 @@ nav a:not(.btn)::after {
 }
 
 nav a:not(.btn):hover::after,
-nav a:not(.btn):focus-visible::after {
+nav a:not(.btn):focus-visible::after,
+nav a:not(.btn).activa::after {
     transform: scaleX(1);
+}
+
+nav a:not(.btn).activa {
+    color: var(--azul);
+    font-weight: 700;
 }
 
 .nav-cta {
@@ -955,6 +961,9 @@ nav a:not(.btn):focus-visible::after {
     nav a:not(.btn)::after {
         display: none;
     }
+    nav a:not(.btn).activa {
+        color: var(--celeste);
+    }
     .nav-cta {
         margin-top: 16px;
         min-height: 50px;
@@ -998,6 +1007,10 @@ nav a:not(.btn):focus-visible::after {
     .dato span {
         text-align: left;
     }
+    .mapa,
+    .mapa iframe {
+        min-height: 270px;
+    }
     .direccion {
         padding: 26px 20px;
     }
@@ -1023,6 +1036,9 @@ nav a:not(.btn):focus-visible::after {
         color: #fff;
         font-weight: 700;
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .wa-flotante:active {
+        transform: scale(0.96);
     }
     .footer {
         padding-bottom: 92px;

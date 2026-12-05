@@ -1,3 +1,4 @@
+window.__app = true;
 document.documentElement.classList.add("js");
 
 const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,22 +46,18 @@ if (menuBtn && navMenu) {
 }
 
 /* =========================
-   SOMBRA DEL ENCABEZADO AL HACER SCROLL
+   SCROLL: SOMBRA DEL ENCABEZADO + ENLACE ACTIVO
+   (un solo listener, agrupado por frame)
    ========================= */
 const header = document.getElementById("header");
-const actualizarHeader = () => {
-    if (header) header.classList.toggle("scrolled", window.scrollY > 10);
-};
-window.addEventListener("scroll", actualizarHeader, { passive: true });
-actualizarHeader();
-
-/* =========================
-   ENLACE ACTIVO POR SECCIÓN
-   ========================= */
 const enlacesNav = [...document.querySelectorAll("nav a[href^='#']:not(.btn)")];
 const seccionesNav = enlacesNav
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
+
+function actualizarHeader() {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 10);
+}
 
 function actualizarEnlaceActivo() {
     if (!seccionesNav.length) return;
@@ -68,18 +65,33 @@ function actualizarEnlaceActivo() {
     let actualId = "";
 
     seccionesNav.forEach((sec) => {
-        if (sec.offsetTop <= referencia) {
-            actualId = sec.id;
-        }
+        if (sec.offsetTop <= referencia) actualId = sec.id;
     });
 
     enlacesNav.forEach((enlace) => {
-        const coincide = actualId && enlace.getAttribute("href") === `#${actualId}`;
-        enlace.classList.toggle("activa", Boolean(coincide));
+        const coincide = Boolean(actualId) && enlace.getAttribute("href") === `#${actualId}`;
+        enlace.classList.toggle("activa", coincide);
+        if (coincide) {
+            enlace.setAttribute("aria-current", "true");
+        } else {
+            enlace.removeAttribute("aria-current");
+        }
     });
 }
 
-window.addEventListener("scroll", actualizarEnlaceActivo, { passive: true });
+let pendiente = false;
+function alHacerScroll() {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => {
+        actualizarHeader();
+        actualizarEnlaceActivo();
+        pendiente = false;
+    });
+}
+
+window.addEventListener("scroll", alHacerScroll, { passive: true });
+actualizarHeader();
 actualizarEnlaceActivo();
 
 /* =========================
@@ -93,36 +105,37 @@ elementos.forEach((el) => {
     el.style.setProperty("--retraso", `${Math.min(hermanos.indexOf(el) * 0.08, 0.32)}s`);
 });
 
-function mostrarVisiblesEnViewport() {
-    const limite = window.innerHeight * 0.95;
-    elementos.forEach((el) => {
-        if (!el.classList.contains("visible") && el.getBoundingClientRect().top < limite) {
-            el.classList.add("visible");
-        }
-    });
+function revelar(el) {
+    el.classList.add("visible");
+    // Cuando termina la entrada se quita el retraso, para que el hover responda al instante
+    setTimeout(() => el.classList.add("listo"), reducirMovimiento ? 0 : 1100);
 }
 
 if ("IntersectionObserver" in window && !reducirMovimiento) {
     const observador = new IntersectionObserver((entradas) => {
         entradas.forEach((entrada) => {
             if (entrada.isIntersecting) {
-                entrada.target.classList.add("visible");
+                revelar(entrada.target);
                 observador.unobserve(entrada.target);
             }
         });
     }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
 
     elementos.forEach((el) => observador.observe(el));
-    window.addEventListener("scroll", mostrarVisiblesEnViewport, { passive: true });
-    requestAnimationFrame(mostrarVisiblesEnViewport);
 } else {
-    elementos.forEach((el) => el.classList.add("visible"));
+    elementos.forEach(revelar);
 }
 
 /* =========================
    CONTADORES DE ESTADÍSTICAS
+   El valor final ya está escrito en el HTML; aquí solo se anima.
    ========================= */
 const formato = new Intl.NumberFormat("es-NI");
+const contadores = [...document.querySelectorAll("[data-contar]")];
+
+function textoFinal(el) {
+    return formato.format(Number(el.dataset.contar)) + (el.dataset.sufijo || "");
+}
 
 function animarContador(el) {
     if (el.dataset.animado === "1") return;
@@ -130,23 +143,22 @@ function animarContador(el) {
 
     const meta = Number(el.dataset.contar);
     const sufijo = el.dataset.sufijo || "";
-    if (reducirMovimiento) {
-        el.textContent = formato.format(meta) + sufijo;
-        return;
-    }
-
     const duracion = 1500;
     const inicio = performance.now();
+
     (function paso(ahora) {
         const t = Math.min((ahora - inicio) / duracion, 1);
         const suave = 1 - Math.pow(1 - t, 3);
         el.textContent = formato.format(Math.round(meta * suave)) + sufijo;
-        if (t < 1) requestAnimationFrame(paso);
+        if (t < 1) {
+            requestAnimationFrame(paso);
+        } else {
+            el.textContent = textoFinal(el);
+        }
     })(inicio);
 }
 
-const contadores = document.querySelectorAll("[data-contar]");
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && !reducirMovimiento) {
     const obsContadores = new IntersectionObserver((entradas) => {
         entradas.forEach((e) => {
             if (e.isIntersecting) {
@@ -156,10 +168,68 @@ if ("IntersectionObserver" in window) {
         });
     }, { threshold: 0.35 });
 
-    contadores.forEach((c) => obsContadores.observe(c));
+    contadores.forEach((c) => {
+        c.textContent = "0" + (c.dataset.sufijo || "");
+        obsContadores.observe(c);
+    });
 } else {
-    contadores.forEach(animarContador);
+    contadores.forEach((c) => { c.textContent = textoFinal(c); });
 }
+
+/* =========================
+   COPIAR TELÉFONO / DIRECCIÓN
+   ========================= */
+const estadoCopia = document.getElementById("estadoCopia");
+
+async function copiarTexto(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(texto);
+            return true;
+        } catch (_) { /* se intenta el método alternativo */ }
+    }
+
+    const previo = document.activeElement;
+    const area = document.createElement("textarea");
+    area.value = texto;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+    document.body.appendChild(area);
+    area.select();
+
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+
+    area.remove();
+    if (previo && previo.focus) previo.focus({ preventScroll: true });
+    return ok;
+}
+
+document.querySelectorAll("[data-copiar]").forEach((btn) => {
+    const txt = btn.querySelector(".copiar-txt");
+    if (!txt) return;
+    const original = txt.textContent;
+    let temporizador;
+
+    btn.addEventListener("click", async () => {
+        const ok = await copiarTexto(btn.dataset.copiar);
+        clearTimeout(temporizador);
+
+        btn.classList.toggle("copiado", ok);
+        txt.textContent = ok ? "✓ Copiado" : "No se pudo copiar";
+        if (estadoCopia) {
+            estadoCopia.textContent = ok
+                ? `${btn.dataset.nombre || "Texto"} copiado`
+                : "No se pudo copiar";
+        }
+
+        temporizador = setTimeout(() => {
+            btn.classList.remove("copiado");
+            txt.textContent = original;
+            if (estadoCopia) estadoCopia.textContent = "";
+        }, 2200);
+    });
+});
 
 /* =========================
    AÑO AUTOMÁTICO

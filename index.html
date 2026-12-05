@@ -10,6 +10,9 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0b2940">
 
+    <!-- Activa animaciones solo si el JS carga (evita contenido oculto si falla) -->
+    <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__app){document.documentElement.classList.remove("js")}},4000)</script>
+
     <!-- Favicon (ícono de la pestaña del navegador) -->
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
@@ -38,6 +41,7 @@
       "url": "https://stevensolis1908-cloud.github.io/dr-pablo-gonzalez/",
       "image": "https://stevensolis1908-cloud.github.io/dr-pablo-gonzalez/img/Pablo.png",
       "telephone": "+50585778474",
+      "geo": { "@type": "GeoCoordinates", "latitude": 12.1568477, "longitude": -86.2382834 },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "De los semáforos de la Robelo, 7 cuadras al lago, Barrio Pedro Joaquín Chamorro",
@@ -88,6 +92,8 @@
 
 <body>
 
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
     <!-- ===== NAVEGACIÓN ===== -->
     <header class="header" id="header">
         <div class="contenedor nav">
@@ -115,7 +121,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
 
         <!-- ===== INICIO ===== -->
         <section id="inicio" class="hero">
@@ -135,7 +141,7 @@
                     </p>
 
                     <div class="botones">
-                        <a class="btn whatsapp"
+                        <a class="btn whatsapp halo"
                            href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20agendar%20una%20cita%20de%20cardiolog%C3%ADa"
                            target="_blank" rel="noopener">
                             Agendar cita por WhatsApp
@@ -153,7 +159,9 @@
                              src="img/Pablo.png"
                              alt="Fotografía del Dr. Pablo González, cardiólogo en Managua"
                              width="300"
-                             height="375">
+                             height="375"
+                             fetchpriority="high"
+                             decoding="async">
 
                         <div class="badge-flotante">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -176,22 +184,22 @@
             <div class="contenedor stats-grid">
 
                 <div class="stat reveal">
-                    <strong data-contar="45" data-sufijo="+">0</strong>
+                    <strong data-contar="45" data-sufijo="+">45+</strong>
                     <span>años de experiencia</span>
                 </div>
 
                 <div class="stat reveal">
-                    <strong data-contar="20000" data-sufijo="+">0</strong>
+                    <strong data-contar="20000" data-sufijo="+">20,000+</strong>
                     <span>pacientes atendidos</span>
                 </div>
 
                 <div class="stat reveal">
-                    <strong data-contar="40000" data-sufijo="+">0</strong>
+                    <strong data-contar="40000" data-sufijo="+">40,000+</strong>
                     <span>estudios realizados</span>
                 </div>
 
                 <div class="stat reveal">
-                    <strong data-contar="3" data-sufijo="+">0</strong>
+                    <strong data-contar="3" data-sufijo="+">3+</strong>
                     <span>instituciones donde ha ejercido</span>
                 </div>
 
@@ -284,7 +292,7 @@
                         </div>
                         <h3>Consulta cardiológica</h3>
                         <p>Evaluación completa de síntomas como dolor de pecho, palpitaciones, mareos o falta de aire.</p>
-                        <a href="#contacto">Consultar</a>
+                        <a href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20agendar%20una%20consulta%20cardiol%C3%B3gica" target="_blank" rel="noopener" aria-label="Consultar sobre Consulta cardiológica por WhatsApp">Consultar</a>
                     </article>
 
                     <article class="tarjeta reveal">
@@ -295,7 +303,7 @@
                         </div>
                         <h3>Electrocardiograma</h3>
                         <p>Registro de la actividad eléctrica del corazón. Rápido, indoloro y con resultado en la misma consulta.</p>
-                        <a href="#contacto">Consultar</a>
+                        <a href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20el%20electrocardiograma" target="_blank" rel="noopener" aria-label="Consultar sobre electrocardiograma por WhatsApp">Consultar</a>
                     </article>
 
                     <article class="tarjeta reveal">
@@ -308,7 +316,7 @@
                         </div>
                         <h3>Ecocardiograma</h3>
                         <p>Ultrasonido que muestra el tamaño, las válvulas y la fuerza de bombeo del corazón.</p>
-                        <a href="#contacto">Consultar</a>
+                        <a href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20el%20ecocardiograma" target="_blank" rel="noopener" aria-label="Consultar sobre ecocardiograma por WhatsApp">Consultar</a>
                     </article>
 
                     <article class="tarjeta reveal">
@@ -320,7 +328,7 @@
                         </div>
                         <h3>Prueba de esfuerzo</h3>
                         <p>Valora cómo responde su corazón al ejercicio y ayuda a detectar enfermedad coronaria.</p>
-                        <a href="#contacto">Consultar</a>
+                        <a href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20prueba%20de%20esfuerzo" target="_blank" rel="noopener" aria-label="Consultar sobre prueba de esfuerzo por WhatsApp">Consultar</a>
                     </article>
 
                     <article class="tarjeta reveal">
@@ -332,7 +340,7 @@
                         </div>
                         <h3>Control de hipertensión</h3>
                         <p>Diagnóstico, monitoreo ambulatorio de presión (MAPA) y ajuste de tratamiento a su estilo de vida.</p>
-                        <a href="#contacto">Consultar</a>
+                        <a href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20el%20control%20de%20hipertensi%C3%B3n" target="_blank" rel="noopener" aria-label="Consultar sobre control de hipertensión por WhatsApp">Consultar</a>
                     </article>
 
                     <article class="tarjeta reveal">
@@ -344,7 +352,7 @@
                         </div>
                         <h3>Prevención y riesgo cardiovascular</h3>
                         <p>Chequeo de colesterol, diabetes y presión, con un plan claro para reducir su riesgo.</p>
-                        <a href="#contacto">Consultar</a>
+                        <a href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20prevenci%C3%B3n%20y%20riesgo%20cardiovascular" target="_blank" rel="noopener" aria-label="Consultar sobre prevención y riesgo cardiovascular por WhatsApp">Consultar</a>
                     </article>
 
                 </div>
@@ -358,7 +366,7 @@
                 <div class="reveal">
                     <p class="etiqueta">Preguntas frecuentes</p>
                     <h2 class="titulo">Antes de su primera consulta</h2>
-                    <p>Si no encuentra su duda, escríbanos por WhatsApp.</p>
+                    <p>Si no encuentra su duda, <a class="enlace-texto" href="https://wa.me/50585778474?text=Hola%2C%20tengo%20una%20duda%20sobre%20mi%20consulta" target="_blank" rel="noopener">escríbanos por WhatsApp</a>.</p>
                 </div>
 
                 <div class="faq reveal">
@@ -416,17 +424,40 @@
                     <div class="direccion reveal">
                         <h3>Consultorio</h3>
 
-                        <p>
-                            <strong>Dirección</strong><br>
-                            De los semáforos de la Robelo, 7 cuadras al lago,
-                            Barrio Pedro Joaquín Chamorro, Managua, Nicaragua
-                        </p>
+                        <div class="bloque-copia">
+                            <p>
+                                <strong>Dirección</strong><br>
+                                De los semáforos de la Robelo, 7 cuadras al lago,
+                                Barrio Pedro Joaquín Chamorro, Managua, Nicaragua
+                            </p>
+                            <button type="button" class="copiar"
+                                    data-copiar="De los semáforos de la Robelo, 7 cuadras al lago, Barrio Pedro Joaquín Chamorro, Managua, Nicaragua"
+                                    data-nombre="Dirección"
+                                    aria-label="Copiar dirección">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                                <span class="copiar-txt">Copiar</span>
+                            </button>
+                        </div>
 
                         <p>
                             <strong>Horario</strong><br>
                             Lunes a Domingo<br>
                             9:00 a.m. – 11:00 a.m. y 2:00 p.m. – 5:00 p.m.
                         </p>
+
+                        <div class="bloque-copia">
+                            <p>
+                                <strong>Teléfono y WhatsApp</strong><br>
+                                <a class="enlace-texto" href="tel:+50585778474">+505 8577 8474</a>
+                            </p>
+                            <button type="button" class="copiar"
+                                    data-copiar="+505 8577 8474"
+                                    data-nombre="Teléfono"
+                                    aria-label="Copiar teléfono">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                                <span class="copiar-txt">Copiar</span>
+                            </button>
+                        </div>
 
                         <a class="btn principal"
                            href="https://maps.app.goo.gl/M2SBxehmwcdZARjm7"
@@ -447,6 +478,17 @@
                     <p class="etiqueta">Contacto</p>
                     <h2>Su corazón merece atención a tiempo</h2>
                     <p>Escríbanos para consultar disponibilidad y agendar su cita.</p>
+
+                    <div class="tel-linea">
+                        <a class="tel-num" href="tel:+50585778474">+505 8577 8474</a>
+                        <button type="button" class="copiar"
+                                data-copiar="+505 8577 8474"
+                                data-nombre="Teléfono"
+                                aria-label="Copiar teléfono">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                            <span class="copiar-txt">Copiar</span>
+                        </button>
+                    </div>
 
                     <p class="aviso">
                         En caso de emergencia (dolor de pecho intenso o dificultad
@@ -491,16 +533,27 @@
         </div>
     </footer>
 
-    <!-- Botón flotante de WhatsApp -->
-    <a class="wa-flotante"
-       href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20agendar%20una%20cita%20de%20cardiolog%C3%ADa"
-       target="_blank" rel="noopener"
-       aria-label="Escribir por WhatsApp">
-        Agendar cita
-    </a>
+    <!-- Barra de contacto fija (solo móvil) -->
+    <div class="barra-movil" role="group" aria-label="Contacto rápido">
+        <a href="tel:+50585778474">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            <span>Llamar</span>
+        </a>
+        <a class="bm-wa" href="https://wa.me/50585778474?text=Hola%2C%20quisiera%20agendar%20una%20cita%20de%20cardiolog%C3%ADa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+        <a href="https://maps.app.goo.gl/M2SBxehmwcdZARjm7" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+            <span>Cómo llegar</span>
+        </a>
+    </div>
+
+    <!-- Anuncios para lectores de pantalla (copiado) -->
+    <p class="sr-only" id="estadoCopia" role="status" aria-live="polite"></p>
 
     <!-- JavaScript -->
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>
